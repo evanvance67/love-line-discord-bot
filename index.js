@@ -1732,7 +1732,6 @@ if (['accept', 'start', 'complete', 'cancel'].includes(command)) {
 );
 
 await updateQueueEmbed(interaction.guild);
-                    );
 
                     await channel.send({
                         embeds: [
