@@ -70,24 +70,74 @@ async function updateQueueEmbed(guild) {
         throw new Error('Queue channel is invalid.');
     }
 
-    const currentText = queueData.current.length
-        ? queueData.current.map((item, index) =>
-            `${index + 1}. <@${item.userId}>`
-        ).join('\n')
-        : 'text';
+    const formatEntries = async items => {
+        const entries = await Promise.all(
+            items.map(async item => {
+                let worker = 'unassigned';
 
-    const waitingText = queueData.waiting.length
-        ? queueData.waiting.map((item, index) =>
-            `${index + 1}. <@${item.userId}>`
-        ).join('\n')
-        : 'text';
+                try {
+                    const ticketChannel = await guild.channels.fetch(
+                        item.channelId
+                    );
+
+                    if (ticketChannel) {
+                        const assigned = getTicketValue(
+                            ticketChannel,
+                            'assigned'
+                        );
+
+                        if (assigned && assigned !== 'none') {
+                            worker = `<@${assigned}>`;
+                        }
+                    }
+                } catch (error) {
+                    console.error(
+                        'Could not retrieve assigned worker:',
+                        error
+                    );
+                }
+
+                return (
+                    `<:5d:1563744430966440026> ` +
+                    `<@${item.userId}> — ${worker}`
+                );
+            })
+        );
+
+        return entries.length ? entries.join('\n') : '*none*';
+    };
+
+    const currentText = await formatEntries(queueData.current);
+    const waitingText = await formatEntries(queueData.waiting);
+
+    const staffRole = process.env.STAFF_ROLE_ID
+        ? `<@&${process.env.STAFF_ROLE_ID}>`
+        : 'staff';
 
     const embed = new EmbedBuilder()
         .setColor(COLORS.pink)
         .setDescription(
-            `queue\n\n` +
-            `currently in queue\n${currentText}\n\n` +
-            `waiting clients\n${waitingText}`
+            `۫ ׅ﹒ㆍ<a:1pinkbook:1573289832883425350> ` +
+            `thιs ιs σur quꫀuꫀ αrꫀα !!\n\n` +
+
+            `<:5b:1563756647543869575> ` +
+            `hαndℓꫀd bყ **${staffRole}**\n\n` +
+
+            `**<:1cherryflower:1563743628411539628> ` +
+            `ιꪀ prσgrꫀss :3**\n` +
+            `${currentText}\n\n` +
+
+            `**<:3bunlaugh:1563743746561151051> ` +
+            `w𖹭ιtყ :D**\n` +
+            `${waitingText}\n\n` +
+
+            `Ი𐑼 tysm for ur support omg :'c ` +
+            `<:1pinkheart1:1564456803696119928> ` +
+            `<:8dots:1564314545759981759>\n\n` +
+
+            `<:8dash:1563744965580955738> ` +
+            `let's try to keep it at atleast 5 ` +
+            `<:3bunlaugh:1563743746561151051> *?`
         );
 
     let message = null;
@@ -1676,9 +1726,12 @@ if (['accept', 'start', 'complete', 'cancel'].includes(command)) {
                     });
 
                     await updateTicketValue(
-                        channel,
-                        'assigned',
-                        staffUser.id
+    channel,
+    'assigned',
+    staffUser.id
+);
+
+await updateQueueEmbed(interaction.guild);
                     );
 
                     await channel.send({
