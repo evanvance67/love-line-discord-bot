@@ -1173,7 +1173,7 @@ if (command === 'tippie') {
     await tippieChannel.send({
         content:
             '_ _\n' +
-            `_ _       \`선물\` **thank u**, <@${user.id}>   <a:a_mpawpink:1564457429402390660> ~\n` +
+            `_ _       \`선물\` **thank u**, <@${user.id}>   <a:pinkpaw:1581665408765661306> ~\n` +
             `_ _       for <:000_dots:1564314545759981759>      **__${gift}__** !!\n` +
             '-# _ _         ❝   my heart is so full <a:torohearteyes:1564456489391759445> !  ❞',
         allowedMentions: { users: [user.id] }
