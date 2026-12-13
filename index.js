@@ -706,39 +706,142 @@ const rest = new REST({ version: '10' })
     .setToken(process.env.DISCORD_TOKEN);
 
 // SERVICE ORDER FORMS
+
 const orderForms = {
-    piloting:
-        'PILOTING ORDER FORM\n' +
-        'Game:\nServer / Region:\nService Needed:\n' +
-        'Deadline:\nBudget:\nAdditional Notes:',
+    piloting: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
 
-    gfx:
-        'GFX ORDER FORM\nType of GFX:\nDimensions / Size:\n' +
-        'Theme / Vibe:\nPreferred Colors:\nText to Include:\n' +
-        'References:\nDeadline:\nBudget:\nAdditional Notes:',
+      <:00_sparkle:1563744982181875744>  **service/s** ﹕
+      <:00_sparkle:1563744982181875744>  **deadline** ﹕
+      <:00_sparkle:1563744982181875744>  **pay method** ﹕
 
-    carrd_commissions:
-        'CARRD COMMISSION FORM\nPurpose of Carrd:\n' +
-        'Number of Sections:\nTheme / Aesthetic:\n' +
-        'Preferred Colors:\nInformation to Include:\n' +
-        'References:\nDeadline:\nBudget:\nAdditional Notes:',
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
 
-    server_setup:
-        'SERVER SETUP ORDER FORM\nServer Purpose:\n' +
-        'Server Name / Theme:\nChannels / Categories Needed:\n' +
-        'Roles Needed:\nBots / Features Needed:\n' +
-        'Reference Servers:\nDeadline:\nBudget:\nAdditional Notes:',
+-# _ _           <:333c:1563746598360588348><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333a:1563746614051471484>
+_ _
+      <:00_sparkle:1563744982181875744>  **username** ﹕
+      <:00_sparkle:1563744982181875744>  **password** ﹕
+      <:00_sparkle:1563744982181875744>  **server** ﹕
 
-    rent_a_gf:
-        'RENT A GF SERVICE FORM\nService / Activity Requested:\n' +
-        'Preferred Date and Time:\nTimezone:\nDuration:\n' +
-        'Preferences / Boundaries:\nBudget:\nAdditional Notes:',
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁   ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
 
-    others:
-        'CUSTOM REQUEST FORM\nService Requested:\nOrder Details:\n' +
-        'References:\nDeadline:\nBudget:\nAdditional Notes:'
+_ _
+`,
 
-    };
+    gfx: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
+
+      <:00_sparkle:1563744982181875744>  **type** ﹕
+      <:00_sparkle:1563744982181875744>  **size** ﹕
+      <:00_sparkle:1563744982181875744>  **theme** ﹕
+
+      <:00_sparkle:1563744982181875744>  **colors** ﹕
+      <:00_sparkle:1563744982181875744>  **texts** ﹕
+      <:00_sparkle:1563744982181875744>  **deadline** ﹕
+
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
+-# add ref/rough sketch if possible
+
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁   ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
+
+_ _
+`,
+
+    carrd_commissions: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
+
+      <:00_sparkle:1563744982181875744>  **no. of sections** ﹕
+      <:00_sparkle:1563744982181875744>  **theme** ﹕
+      <:00_sparkle:1563744982181875744>  **colors** ﹕
+      <:00_sparkle:1563744982181875744>  **infos to input** ﹕
+      <:00_sparkle:1563744982181875744>  **deadline** ﹕
+
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
+-# add ref/rough sketch if possible
+
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁   ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
+
+_ _
+`,
+
+    server_setup: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
+
+      <:00_sparkle:1563744982181875744>  **no. of categories** ﹕
+      <:00_sparkle:1563744982181875744>  **no. of channels** ﹕
+
+      <:00_sparkle:1563744982181875744>  **roles needed** ﹕
+      <:00_sparkle:1563744982181875744>  **bots feats needed** ﹕
+
+      <:00_sparkle:1563744982181875744>  **aesthetic** ﹕
+      <:00_sparkle:1563744982181875744>  **deadline** ﹕
+
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
+-# add ref/rough sketch if possible
+
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁   ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
+
+_ _
+`,
+
+    others: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
+
+      <:00_sparkle:1563744982181875744>  **service/s** ﹕
+      <:00_sparkle:1563744982181875744>  **deadline** ﹕
+      <:00_sparkle:1563744982181875744>  **pay method** ﹕
+
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
+
+-# _ _           <:333c:1563746598360588348><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333b:1563746605453287456><:333a:1563746614051471484>
+_ _
+      <:00_sparkle:1563744982181875744>  **username** ﹕
+      <:00_sparkle:1563744982181875744>  **password** ﹕
+      <:00_sparkle:1563744982181875744>  **server** ﹕
+
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁   ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
+
+_ _
+`,
+
+    rent_a_gf: `
+_ _
+ _ _ <:333b:1563756647543869575> {user}'s __ tιckꫀt __ <:111pin:1563743656698056767>
+-# _ _   <:pi_arrow:1564456891298488330> https://discord.com/channels/1563736869362081935/1563738507573203076 <:000_dots:1564314545759981759>
+
+      <:00_sparkle:1563744982181875744>  **service/activity** ﹕
+      <:00_sparkle:1563744982181875744>  **date & time** ﹕
+
+      <:00_sparkle:1563744982181875744>  **timezone** ﹕
+      <:00_sparkle:1563744982181875744>  **duration** ﹕
+
+      <:00_sparkle:1563744982181875744>  **preference/boundary** ﹕
+      <:00_sparkle:1563744982181875744>  **budget** ﹕
+
+     <:111bubble_heart:1563743648762433606> notes-heeere!
+-# _ _     <:000White_Dot2:1563756643894824963>  tysmm for ur support <33
+
+        <:111heart:1563743689564626964>   𓏼  __◜ ͡  __  𓈒    ݁    ૮ ྀᴗ͈ . ᴗ͈ ა ㅤׅ  ㅤׁ.
+
+_ _
+`
+};
+
 
 // REGISTER COMMANDS
 
@@ -2044,11 +2147,10 @@ await updateQueueEmbed(interaction.guild);
             });
 
             await channel.send({
-                content:
-                    '```text\n' +
-                    (orderForms[category] || orderForms.others) +
-                    '\n```'
-            });
+    content: (
+        orderForms[category] || orderForms.others
+    ).replace('{user}', `<@${interaction.user.id}>`)
+});
 
             await channel.send({
                 embeds: [makeOrderEmbed(channel)]
