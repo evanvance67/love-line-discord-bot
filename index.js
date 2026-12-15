@@ -114,31 +114,28 @@ async function updateQueueEmbed(guild) {
         ? `<@&${process.env.STAFF_ROLE_ID}>`
         : 'staff';
 
-    const embed = new EmbedBuilder()
-        .setColor(COLORS.pink)
-        .setDescription(
-            `۫ ׅ﹒ㆍ<a:1pinkbook:1573289832883425350> ` +
-            `thιs ιs σur quꫀuꫀ αrꫀα !!\n\n` +
+   const queueText =
+    `۫ ׅ﹒ㆍ<a:1pinkbook:1573289832883425350> ` +
+    `thιs ιs σur quꫀuꫀ αrꫀα !!\n\n` +
 
-            `<:5b:1563756647543869575> ` +
-            `hαndℓꫀd bყ **${staffRole}**\n\n` +
+    `<:5b:1563756647543869575> ` +
+    `hαndℓꫀd bყ **${staffRole}**\n\n` +
 
-            `**<:1cherryflower:1563743628411539628> ` +
-            `ιꪀ prσgrꫀss :3**\n` +
-            `${currentText}\n\n` +
+    `**<:1cherryflower:1563743628411539628> ` +
+    `ιꪀ prσgrꫀss :3**\n` +
+    `${currentText}\n\n` +
 
-            `**<:3bunlaugh:1563743746561151051> ` +
-            `w𖹭ιtყ :D**\n` +
-            `${waitingText}\n\n` +
+    `**<:3bunlaugh:1563743746561151051> ` +
+    `w𖹭ιtყ :D**\n` +
+    `${waitingText}\n\n` +
 
-            `Ი𐑼 tysm for ur support omg :'c ` +
-            `<:1pinkheart1:1564456803696119928> ` +
-            `<:8dots:1564314545759981759>\n\n` +
+    `Ი𐑼 tysm for ur support omg :'c ` +
+    `<:1pinkheart1:1564456803696119928> ` +
+    `<:8dots:1564314545759981759>\n\n` +
 
-            `<:8dash:1563744965580955738> ` +
-            `let's try to keep it at atleast 5 ` +
-            `<:3bunlaugh:1563743746561151051> *?`
-        );
+    `<:8dash:1563744965580955738> ` +
+    `let's try to keep it at atleast 5 ` +
+    `<:3bunlaugh:1563743746561151051> *?`;
 
     let message = null;
 
@@ -148,12 +145,12 @@ async function updateQueueEmbed(guild) {
             .catch(() => null);
     }
 
-    if (message) {
-        await message.edit({ embeds: [embed] });
-    } else {
-        message = await queueChannel.send({ embeds: [embed] });
-        queueData.messageId = message.id;
-    }
+  if (message) {
+    await message.edit({ content: queueText, embeds: [] });
+} else {
+    message = await queueChannel.send({ content: queueText });
+    queueData.messageId = message.id;
+}
 
     saveQueueData();
 }
@@ -1245,10 +1242,40 @@ client.on(Events.InteractionCreate, async interaction => {   if (
             // TICKET PANEL
            
 if (command === 'ticketpanel') {
-    await interaction.reply({
-        content: '♡ Your ticket panel is managed automatically!',
-        ephemeral: true
-    });
+    await interaction.deferReply({ ephemeral: true });
+
+    if (!(await hasStaffRole(interaction))) {
+        await interaction.editReply(
+            '♡ This command is for staff only.'
+        );
+        return;
+    }
+
+    try {
+        const panelChannel = await interaction.guild.channels.fetch(
+            process.env.TICKET_PANEL_CHANNEL_ID
+        );
+
+        if (!panelChannel || !panelChannel.isTextBased()) {
+            await interaction.editReply(
+                '♡ Ticket panel channel could not be found.'
+            );
+            return;
+        }
+
+        await panelChannel.send(createTicketPanelPayload());
+
+        await interaction.editReply(
+            '♡ Your ticket panel has been sent successfully!'
+        );
+
+    } catch (error) {
+        console.error('Ticket panel resend failed:', error);
+
+        await interaction.editReply(
+            '♡ Failed to resend the ticket panel. Check the console.'
+        );
+    }
 
     return;
 }
