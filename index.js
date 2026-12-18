@@ -2257,8 +2257,7 @@ client.on(Events.GuildMemberAdd, async member => {
     `> -# <:021pinkbowrz:1583428676907696212>.  ： [vꫀr͟ιfყ-hꫀrꫀ](https://discord.com/channels/1563736869362081935/1564899705463242783) *!*`
 )
 
-           .setImage('https://cdn.discordapp.com/attachments/1571113693994029067/1571114242088771604/Untitled446_20261101185649.png?ex=6b25b7e9&is=6b246669&hm=420f601d68aff98a4036bb49805f0d8878ff7b7318fae9b0c4e8a579cbbe4f70&')
-
+          .setThumbnail('https://cdn.discordapp.com/attachments/1571113693994029067/1571114242088771604/Untitled446_20261101185649.png?ex=6b25b7e9&is=6b246669&hm=420f601d68aff98a4036bb49805f0d8878ff7b7318fae9b0c4e8a579cbbe4f70&')
             .setFooter({
                 text: `Member #${member.guild.memberCount} •  ℓ𑄝vꫀ﹒ℓιnꫀ ! ⪩ ⪨ ꠹`
             })
