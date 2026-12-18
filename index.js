@@ -890,11 +890,10 @@ const embed = new EmbedBuilder()
     .setColor(COLORS.pink)
     .setImage('https://media.discordapp.net/attachments/1564662346557816913/1565311189330690068/Untitled443_20261028094113.png?ex=6ae47125&is=6ae31fa5&hm=54b7306324627fbc42a8ec28d559d16bb39634a8c875c9e3ad847a5502fd5bb2&=&format=webp&quality=lossless');
         return {
-        embeds: [textEmbed, embed],
-        components: [
-            new ActionRowBuilder().addComponents(menu)
-        ]
-    };
+    components: [
+        new ActionRowBuilder().addComponents(menu)
+    ]
+};
 }
 // VERIFICATION TOGGLE
 const VERIFICATION_ENABLED = false;
