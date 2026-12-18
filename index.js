@@ -2252,21 +2252,12 @@ client.on(Events.GuildMemberAdd, async member => {
 
            
 .setDescription(
-    `_ _\n` +
-    `-# _ _ \`눈짓\` *thꫀ wιnd chιmꫀ swayꫀd as*\n` +
-    `-# _ _ *anσther frιꫀnd waℓkꫀd ιn* *!*\n\n` +
-    `  wꫀℓc tσ σur **shσp**，<@${member.id}>﹒\n` +
-    `  enjσყ ყσur staყ hꫀrꫀ     <:000_dots:1564314545759981759>\n\n` +
-    `-# _ _ <:333c:1563762035978797126><:333c:1563761973840187402><:333c:1563762035978797126><:333c:1563761973840187402><:333c:1563762035978797126><:333c:1563761973840187402><:333c:1563762035978797126><:333c:1563761973840187402>\n\n` +
-    `-# _ _ <a:f_heartlock:1564456324232904744> .      https://discord.com/channels/1563736869362081935/1564899705463242783\n` +
-    `-# _ _ <a:f_pinknotebook:1564469459849187369> .      https://discord.com/channels/1563736869362081935/1563738507573203076\n` +
-    `-# _ _ <a:a_mpawpink:1564457429402390660> .      https://discord.com/channels/1563736869362081935/1564305285940781116\n\n` +
-    `_ _`
+    `_ _        . 　__ʚɞ__۫ ׅ     :         <:111cherryflower:1563743628411539628>\n` +
+    `-# <a:32525325:1564654610856157214> ／  𓏼ωᥱℓᥴ tꪮ ꪮur **shꪮp**, <@${member.id}>﹒\n` +
+    `> -# <:021pinkbowrz:1583428676907696212>.  ： [vꫀr͟ιfყ-hꫀrꫀ](https://discord.com/channels/1563736869362081935/1564899705463242783) *!*`
 )
 
-            .setThumbnail(
-    museImages[Math.floor(Math.random() * museImages.length)]
-)
+           .setImage('https://cdn.discordapp.com/attachments/1571113693994029067/1571114242088771604/Untitled446_20261101185649.png?ex=6b25b7e9&is=6b246669&hm=420f601d68aff98a4036bb49805f0d8878ff7b7318fae9b0c4e8a579cbbe4f70&')
 
             .setFooter({
                 text: `Member #${member.guild.memberCount} •  ℓ𑄝vꫀ﹒ℓιnꫀ ! ⪩ ⪨ ꠹`
